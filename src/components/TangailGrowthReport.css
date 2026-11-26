@@ -100,9 +100,9 @@
 /* ── Capture / table container ──────────────────────────────────────────────── */
 .tgr-capture {
   border-radius: 8px;
-  overflow: hidden;
+  overflow-x: auto;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  max-width: 760px;
+  max-width: 900px;
 }
 
 .tgr-title-bar {

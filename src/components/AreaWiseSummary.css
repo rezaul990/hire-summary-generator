@@ -239,13 +239,28 @@
 }
 
 @media (max-width: 768px) {
+  .collapsible-content {
+    padding: 16px 12px 18px;
+  }
+
+  .area-wise-section .section-header {
+    padding: 14px 12px;
+  }
+
   .filter-container {
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
+    margin-bottom: 16px;
   }
 
   .filter-box {
+    width: 100%;
     min-width: unset;
+  }
+
+  .filter-select {
+    min-height: 44px;
+    width: 100%;
   }
 
   .header-title {

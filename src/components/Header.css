@@ -257,65 +257,89 @@
 }
 
 @media (max-width: 768px) {
+  .developer-banner {
+    padding: 8px 12px;
+  }
+
   .developer-banner p {
-    font-size: 1rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
   }
 
   .developer-banner strong {
-    font-size: 1.2rem;
+    font-size: 0.85rem;
   }
 
   .developer-banner .heart {
-    font-size: 1.1rem;
+    font-size: 0.85rem;
   }
 
   .banner-contacts {
-    gap: 15px;
-    margin-top: 8px;
+    gap: 8px;
+    margin-top: 6px;
   }
 
   .banner-contact-link {
-    font-size: 0.85rem;
-    padding: 6px 12px;
+    font-size: 0.72rem;
+    padding: 5px 9px;
   }
 
   .banner-contact-icon {
-    font-size: 1rem;
+    font-size: 0.85rem;
   }
 
   .modern-header {
-    padding: 20px 15px;
-    border-radius: 0 0 15px 15px;
+    padding: 14px 12px;
+    margin-bottom: 12px;
+    border-radius: 0 0 10px 10px;
   }
 
   .header-top {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 12px;
   }
 
   .logo-icon {
-    font-size: 2.5rem;
+    font-size: 2rem;
   }
 
   .logo-text h1 {
-    font-size: 1.6rem;
+    font-size: 1.2rem;
+    line-height: 1.2;
   }
 
   .tagline {
-    font-size: 0.9rem;
+    font-size: 0.72rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .user-info {
+    width: 100%;
+    justify-content: space-between;
+    padding: 7px 10px;
+  }
+
+  .stats-btn,
+  .save-btn {
+    flex: 1;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: 0.78rem;
+  }
+
+  .header-subtitle {
+    padding-top: 8px;
   }
 
   .header-subtitle p {
-    font-size: 0.95rem;
-  }
-
-  .stats-btn {
-    padding: 10px 20px;
-    font-size: 0.9rem;
-  }
-
-  .save-btn {
-    padding: 10px 20px;
-    font-size: 0.9rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
   }
 }

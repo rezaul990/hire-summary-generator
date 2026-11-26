@@ -246,7 +246,9 @@
 
 @media (max-width: 768px) {
   .summary-section {
-    padding: 20px;
+    padding: 16px 12px;
+    margin-bottom: 24px;
+    border-radius: 10px;
   }
 
   .section-header {

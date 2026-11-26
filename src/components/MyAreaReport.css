@@ -164,7 +164,7 @@
 .my-area-table-container {
   background: #1f1f1f;
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: auto;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
   border: 1px solid #333;
 }

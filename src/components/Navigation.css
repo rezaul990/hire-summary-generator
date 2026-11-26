@@ -160,11 +160,26 @@
 }
 
 @media (max-width: 576px) {
+  .nav-container {
+    height: 58px;
+    padding: 0 12px;
+  }
+
+  .nav-menu {
+    top: 58px;
+    padding: 12px;
+  }
+
+  .nav-link {
+    min-height: 44px;
+    padding: 12px 16px;
+  }
+
   .logo-text {
     display: none;
   }
 
   .logo-icon {
-    font-size: 2rem;
+    font-size: 1.8rem;
   }
 }

@@ -70,14 +70,23 @@
 
 @media (max-width: 768px) {
   .file-upload {
-    padding: 40px 20px;
+    padding: 30px 16px;
+    margin-bottom: 24px;
+    border-radius: 10px;
   }
 
   .upload-icon {
     font-size: 2rem;
+    margin-bottom: 10px;
   }
 
   .upload-text {
     font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .upload-subtext {
+    font-size: 0.8rem;
+    line-height: 1.4;
   }
 }

@@ -349,14 +349,40 @@
 }
 
 @media (max-width: 768px) {
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    border-radius: 8px;
+  }
+
+  .table-wrapper::after {
+    content: 'Swipe horizontally to view more';
+    display: block;
+    padding: 6px 10px;
+    color: #777;
+    background: #1a1a1a;
+    font-size: 0.65rem;
+    text-align: center;
+  }
+
+  .capturing .table-wrapper::after {
+    display: none;
+  }
+
   .data-table {
-    font-size: 0.6rem;
+    min-width: 720px;
+    font-size: 0.65rem;
   }
 
   .data-table th,
   .data-table td {
-    padding: 6px 3px;
-    font-size: 0.6rem;
+    padding: 7px 5px;
+    font-size: 0.65rem;
+  }
+
+  .data-table th {
+    height: 44px;
   }
 }
 

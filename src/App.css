@@ -80,6 +80,11 @@
 }
 
 @media (max-width: 768px) {
+  .app-wrapper {
+    padding: 0 12px;
+    gap: 12px;
+  }
+
   .container {
     padding: 0 0 30px;
   }
