@@ -21,6 +21,11 @@ import { sendUploadNotification } from './utils/telegram';
 import { sendWhatsAppUploadNotification } from './utils/whatsapp';
 import { saveTodayData, saveTangailPlazaData, saveAllPlazaDailyCollection } from './utils/supabase';
 import { supabase } from './config/supabaseClient';
+import { sendUploadEmail } from './utils/email';
+
+// WhatsApp reports are paused: hides the dispatcher panel and skips sending on upload.
+// Set back to true to turn WhatsApp on again.
+const WHATSAPP_ENABLED = false;
 
 function App() {
   const [user, setUser] = useState(null);
@@ -95,8 +100,11 @@ function App() {
 
     initAuth();
 
-    // Listen for auth changes
-    const { data: authListener } = supabase.auth.onAuthStateChange(async (event, session) => {
+    // Listen for auth changes.
+    // Supabase runs this callback while holding its auth lock, so it must not
+    // await other Supabase calls here — that deadlocks and the app hangs on
+    // "Loading...". Database work is deferred until after the callback returns.
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       if (!mounted) return;
 
       if (event === 'SIGNED_IN' && session?.user) {
@@ -107,7 +115,9 @@ function App() {
           localStorage.setItem('cachedUserId', session.user.id);
           setAuthLoading(false);
         } else {
-          await loadUserProfile(session.user);
+          setTimeout(() => {
+            if (mounted) loadUserProfile(session.user);
+          }, 0);
         }
       } else if (event === 'SIGNED_OUT') {
         setUser(null);
@@ -285,7 +295,7 @@ function App() {
         const sheet = workbook.Sheets[workbook.SheetNames[0]];
         const raw = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
 
-        processData(raw);
+        processData(raw, file.name);
       } catch (error) {
         alert('❌ Error reading file. Please ensure it is a valid Excel file.');
         console.error('File read error:', error);
@@ -302,7 +312,7 @@ function App() {
     reader.readAsArrayBuffer(file);
   };
 
-  const processData = (raw) => {
+  const processData = (raw, fileName = '') => {
     let headerIndex = -1;
 
     for (let i = 0; i < raw.length; i++) {
@@ -333,10 +343,10 @@ function App() {
       return obj;
     });
 
-    generateSummaries(rows);
+    generateSummaries(rows, fileName);
   };
 
-  const generateSummaries = (rows) => {
+  const generateSummaries = (rows, fileName = '') => {
     const grouped = {};
     const areaWiseMap = {};
 
@@ -418,6 +428,11 @@ function App() {
     setDivisions(divisionList);
     setSelectedDivision('');
 
+    // Email this upload's summary to the uploader only (recipient comes from their login)
+    sendUploadEmail({ area: userArea, fileName, areaWiseSummary }).catch(err => {
+      console.error('Upload email failed:', err);
+    });
+
     // Send Telegram notification with usage tracking and Tangail report
     sendUploadNotification(areaWiseSummary).catch(err => {
       console.error('Telegram notification failed:', err);
@@ -425,10 +440,12 @@ function App() {
     });
 
     // Send WhatsApp notification (combined report via WaSender API)
-    sendWhatsAppUploadNotification(areaWiseSummary).catch(err => {
-      console.error('WhatsApp notification failed:', err);
-      // Don't show error to user, just log it
-    });
+    if (WHATSAPP_ENABLED) {
+      sendWhatsAppUploadNotification(areaWiseSummary).catch(err => {
+        console.error('WhatsApp notification failed:', err);
+        // Don't show error to user, just log it
+      });
+    }
 
     // NOTE: Do NOT auto-save plaza data here.
     // The "Save Yesterday's Data" button (admin only) is the correct
@@ -720,7 +737,7 @@ function App() {
       <div className="app-wrapper">
         <div className="container">
           {/* WhatsApp Report Settings — superuser only (placed at very top) */}
-          {(user?.email?.toLowerCase() === 'digitaltimes24@gmail.com' || user?.email?.toLowerCase() === 'thedigitaltimes24@gmail.com') && (
+          {WHATSAPP_ENABLED && (user?.email?.toLowerCase() === 'digitaltimes24@gmail.com' || user?.email?.toLowerCase() === 'thedigitaltimes24@gmail.com') && (
             <WhatsAppSettings />
           )}
 
